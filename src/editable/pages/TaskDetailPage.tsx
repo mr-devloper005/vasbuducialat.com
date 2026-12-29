@@ -370,7 +370,7 @@ function ListingDetail({ post, related }: { post: SitePost; related: SitePost[] 
   const phone = getField(post, ['phone', 'telephone', 'mobile'])
   const email = getField(post, ['email'])
   const website = getField(post, ['website', 'url'])
-  const hours = getField(post, ['hours', 'openingHours', 'schedule']) || 'Everyday, 09:00 – 18:00'
+  const hours = getField(post, ['hours', 'openingHours', 'schedule'])
   const category = getField(post, ['category'])
   const mapSrc = mapSrcFor(post)
   const sidebarAdSize = pickRandom(getSlotSizes('sidebar'))
@@ -416,10 +416,10 @@ function ListingDetail({ post, related }: { post: SitePost; related: SitePost[] 
 
       {/* Quick-facts strip */}
       <section className="mx-auto mt-10 w-full max-w-[var(--editable-container)] px-[var(--editable-pad-x)]">
-        <div className="grid gap-6 border-y border-[var(--slot4-stroke-strong)] py-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className={`grid gap-6 border-y border-[var(--slot4-stroke-strong)] py-8 sm:grid-cols-2 ${hours ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
           <FactCell icon={MapPin} label="Where" value={address || '—'} />
           <FactCell icon={Phone} label="Call" value={phone || '—'} />
-          <FactCell icon={Clock} label="Hours" value={hours} />
+          {hours ? <FactCell icon={Clock} label="Hours" value={hours} /> : null}
           <FactCell icon={CheckCircle2} label="Status" value="Verified by editors" />
         </div>
       </section>
@@ -487,7 +487,7 @@ function ListingDetail({ post, related }: { post: SitePost; related: SitePost[] 
                 {website ? (
                   <SideRow icon={Globe2} label="Website" value={website.replace(/^https?:\/\//, '')} href={website} external />
                 ) : null}
-                <SideRow icon={Clock} label="Hours" value={hours} />
+                {hours ? <SideRow icon={Clock} label="Hours" value={hours} /> : null}
               </div>
               {(phone || email || website) ? (
                 <Link
